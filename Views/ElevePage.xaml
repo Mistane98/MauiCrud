@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="CRUDApp.Views.ElevePage"
+    x:Name="Page"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Gestion des élèves"
+    BackgroundColor="#F8FAFC">
+
+    <Grid RowDefinitions="Auto,*" RowSpacing="0">
+        <!-- En-tête avec gradient -->
+        <Grid Grid.Row="0"
+              Padding="20,24"
+              BackgroundColor="#3B82F6"
+              RowDefinitions="Auto,Auto"
+              RowSpacing="12">
+
+            <Label Text="Gestion des élèves"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   Grid.Row="0"/>
+
+            <Label Text="Ajoutez ou modifiez vos élèves facilement"
+                   FontSize="14"
+                   TextColor="#E0E7FF"
+                   Grid.Row="1"/>
+        </Grid>
+
+        <!-- Contenu principal avec ScrollView -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Spacing="0">
+
+                <!-- Section Formulaire -->
+                <Frame Padding="20"
+                       Margin="16,16,16,0"
+                       CornerRadius="20"
+                       HasShadow="True"
+                       BackgroundColor="White"
+                       BorderColor="#E2E8F0"
+                       >
+
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="Ajouter un nouvel élève"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="#1E293B"/>
+
+                        <!-- Champ Nom -->
+                        <Frame CornerRadius="12"
+                               Padding="0"
+                               BorderColor="#E2E8F0"
+                               
+                               BackgroundColor="#F1F5F9"
+                               HasShadow="False">
+                            <Grid ColumnDefinitions="Auto,*" Padding="12">
+                                <Label Grid.Column="0"
+                                       Text="👤"
+                                       FontSize="18"
+                                       VerticalOptions="Center"
+                                       Margin="0,0,8,0"/>
+                                <Entry Grid.Column="1"
+                                       Placeholder="Nom de l'élève"
+                                       Text="{Binding Nom}"
+                                       FontSize="14"
+                                       BackgroundColor="Transparent"
+                                       PlaceholderColor="#94A3B8"/>
+                            </Grid>
+                        </Frame>
+
+                        <!-- Champ Prénom -->
+                        <Frame CornerRadius="12"
+                               Padding="0"
+                               BorderColor="#E2E8F0"
+                               
+                               BackgroundColor="#F1F5F9"
+                               HasShadow="False">
+                            <Grid ColumnDefinitions="Auto,*" Padding="12">
+                                <Label Grid.Column="0"
+                                       Text="✏️"
+                                       FontSize="18"
+                                       VerticalOptions="Center"
+                                       Margin="0,0,8,0"/>
+                                <Entry Grid.Column="1"
+                                       Placeholder="Prénom de l'élève"
+                                       Text="{Binding Prenom}"
+                                       FontSize="14"
+                                       BackgroundColor="Transparent"
+                                       PlaceholderColor="#94A3B8"/>
+                            </Grid>
+                        </Frame>
+
+                        <!-- Bouton Enregistrer -->
+                        <Button Text="➕ Ajouter l'élève"
+                                Command="{Binding SaveCommand}"
+                                BackgroundColor="#3B82F6"
+                                TextColor="White"
+                                FontSize="16"
+                                FontAttributes="Bold"
+                                Padding="16,12"
+                                CornerRadius="12"
+                                Margin="0,8,0,0"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Séparateur -->
+                <BoxView HeightRequest="1"
+                         Color="#E2E8F0"
+                         Margin="16,16,16,0"/>
+
+                <!-- En-tête de la liste -->
+                <Label Text="Liste des élèves"
+                       FontSize="18"
+                       FontAttributes="Bold"
+                       TextColor="#1E293B"
+                       Margin="20,16,16,12"/>
+
+                <!-- CollectionView avec hauteur définie -->
+                <CollectionView ItemsSource="{Binding Eleves}"
+                               SelectionMode="Single"
+                               SelectedItem="{Binding SelectedEleve}"
+                               EmptyView="Aucun élève pour le moment. Commencez par en ajouter un !"
+                               SelectionChangedCommand="{Binding SelectionChangedCommand}"
+                               Margin="16,0,16,16">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame BackgroundColor="White"
+                                   CornerRadius="16"
+                                   Padding="16"
+                                   Margin="0,6"
+                                   HasShadow="True"
+                                   BorderColor="#E2E8F0"
+                                   >
+
+                                <Grid ColumnDefinitions="Auto,*,Auto"
+                                      ColumnSpacing="12">
+
+                                    <!-- Avatar -->
+                                    <Frame Grid.Column="0"
+                                           WidthRequest="48"
+                                           HeightRequest="48"
+                                           CornerRadius="24"
+                                           Padding="0"
+                                           BackgroundColor="#DBEAFE"
+                                           HasShadow="False"
+                                           BorderColor="#93C5FD"
+                                           
+                                           VerticalOptions="Center">
+                                        <Label Text="{Binding Nom, StringFormat='{0:C}'}"
+                                               FontSize="20"
+                                               FontAttributes="Bold"
+                                               TextColor="#1E40AF"
+                                               HorizontalOptions="Center"
+                                               VerticalOptions="Center"/>
+                                    </Frame>
+
+                                    <!-- Informations -->
+                                    <VerticalStackLayout Grid.Column="1"
+                                                        VerticalOptions="Center"
+                                                        Spacing="2">
+                                        <Label Text="{Binding Nom, StringFormat='👤 {0}'}"
+                                               FontSize="16"
+                                               FontAttributes="Bold"
+                                               TextColor="#1E293B"/>
+                                        <Label Text="{Binding Prenom, StringFormat='✏️ {0}'}"
+                                               FontSize="13"
+                                               TextColor="#64748B"/>
+                                    </VerticalStackLayout>
+
+                                    <!-- Bouton Supprimer -->
+                                    <Button Grid.Column="2"
+                                            Text="🗑️"
+                                            BackgroundColor="#FEE2E2"
+                                            TextColor="#DC2626"
+                                            WidthRequest="44"
+                                            HeightRequest="44"
+                                            CornerRadius="22"
+                                            FontSize="20"
+                                            Padding="0"
+                                            VerticalOptions="Center"
+                                            Command="{Binding BindingContext.DeleteCommand, Source={x:Reference Page}}"
+                                            CommandParameter="{Binding .}" />
+                                </Grid>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>
